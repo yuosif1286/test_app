@@ -73,6 +73,14 @@ class AppDrawer extends StatelessWidget {
               Navigator.pushNamed(context, '/baseBtn');
             },
           ),
+          ListTile(
+            leading: const Icon(Icons.text_snippet),
+            title: const Text('Auth  App'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.pushNamed(context, '/auth');
+            },
+          ),
         ],
       ),
     );

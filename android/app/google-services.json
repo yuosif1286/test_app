@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "282198828253",
+    "project_id": "dropshipping-ec11e",
+    "storage_bucket": "dropshipping-ec11e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:282198828253:android:49b66e17093c2be99a2734",
+        "android_client_info": {
+          "package_name": "com.yoyo.test_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJQT-NvSRwuuWMQ1-weSuulUF_APwa2Ec"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

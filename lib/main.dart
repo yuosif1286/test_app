@@ -1,7 +1,9 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:sales_uikit/Components/Button/s_base_btn.dart';
 import 'package:sales_uikit/Components/s_app_bar.dart';
+import 'package:sales_uikit/helpers/app_logger_helper.dart';
 import 'package:test_app/layout/drawer.dart';
+import 'package:test_app/pages/auth_app_screen.dart';
 import 'package:test_app/pages/base_btn.dart';
 import 'package:test_app/pages/card_item_horizantl.dart';
 import 'package:test_app/pages/card_item_vertical.dart';
@@ -10,7 +12,10 @@ import 'package:test_app/pages/typography.dart';
 import 'package:sales_uikit/Components/Button/s_btn_back.dart';
 import 'package:sales_uikit/pages/no_data_available_page.dart';
 
-void main() {
+void main() async {
+  AppLoggerHelper.initialize();
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
   runApp(const MyApp());
 }
 
@@ -64,6 +69,7 @@ class _MyAppState extends State<MyApp> {
         '/typography': (context) => const TypographyPage(),
         '/cartItemHorizontal': (context) => const CardItemHorizontal(),
         '/category': (context) => const CategoryBtn(),
+        '/auth': (context) => const AuthAppScreen(),
         '/noData': (context) => NoDataAvailablePage(
               child: SButtonBack(
                 onPressed: () => print('this test used'),
