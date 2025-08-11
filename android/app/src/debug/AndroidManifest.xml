@@ -4,4 +4,7 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <meta-data
+     android:name="firebase_auth_emulator"
+      android:value="10.0.2.2:9099" />
 </manifest>

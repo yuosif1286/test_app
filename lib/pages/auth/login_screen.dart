@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../services/auth_service.dart';
+import 'package:test_app/pages/auth/auth_phone_screen.dart';
+import '../../services/auth_service.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -221,6 +222,25 @@ class _LoginScreenState extends State<LoginScreen> {
                               setState(() => _isLoading = false);
                             }
                           }
+                        },
+                ),
+                const SizedBox(height: 15),
+                ElevatedButton.icon(
+                  icon: const Icon(Icons.phone),
+                  label: const Text('Sign in with Phone'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green, // Customize color as needed
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                  ),
+                  onPressed: _isLoading
+                      ? null
+                      : () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => const PhoneAuthScreen()),
+                          );
                         },
                 ),
               ],

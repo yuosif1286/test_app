@@ -1,9 +1,10 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:sales_uikit/Components/s_app_bar.dart';
 import 'package:sales_uikit/helpers/app_logger_helper.dart';
 import 'package:test_app/layout/drawer.dart';
-import 'package:test_app/pages/auth_app_screen.dart';
+import 'package:test_app/pages/auth/auth_app_screen.dart';
 import 'package:test_app/pages/base_btn.dart';
 import 'package:test_app/pages/card_item_horizantl.dart';
 import 'package:test_app/pages/card_item_vertical.dart';
@@ -16,6 +17,13 @@ void main() async {
   AppLoggerHelper.initialize();
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  // Check for emulator flag
+  const useEmulator = bool.fromEnvironment('USE_EMULATOR');
+  if (useEmulator) {
+    await FirebaseAuth.instance.useAuthEmulator('localhost', 9099);
+    print("🔥 Using Firebase Auth Emulator");
+  }
+
   runApp(const MyApp());
 }
 

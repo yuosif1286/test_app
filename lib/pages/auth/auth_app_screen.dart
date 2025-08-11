@@ -2,7 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:test_app/pages/home_screen.dart';
-import 'package:test_app/pages/login_screen.dart';
+import 'package:test_app/pages/auth/login_screen.dart';
 import 'package:test_app/services/auth_service.dart';
 
 class AuthAppScreen extends StatelessWidget {
